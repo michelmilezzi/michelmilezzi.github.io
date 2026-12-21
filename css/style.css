@@ -337,6 +337,15 @@ p {
 .button.rockat{
   background: #bc25ca;
 }
+.button.fallout2{
+  background: #1d4f91;
+}
+.button.fallout2 .radiation{
+  width: 26px;
+  height: 26px;
+  vertical-align: middle;
+  fill: #f5c518;
+}
 .button.android {
   background: #a4c639;
 }
