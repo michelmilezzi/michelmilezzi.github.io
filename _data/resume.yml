@@ -9,6 +9,7 @@
 name: Michel Luiz Milezzi
 title: Software Engineer
 career_start_year: 2008 # years of experience = current year - this
+earlier_experience_until: 2011 # site only: jobs ending this year or before go under "Show earlier experience"
 
 contact:
   location: Laguna, Santa Catarina, Brazil

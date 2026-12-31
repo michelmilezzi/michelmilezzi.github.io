@@ -398,3 +398,120 @@ p {
 	font-style: italic;
 	margin-bottom: 3px;
 }
+/* ---------- Employment history timeline ---------- */
+.timeline {
+  position: relative;
+  margin: 1.5em 0 0 6px;
+  padding-left: 1.75em;
+  border-left: 1px dashed rgba(181, 232, 83, 0.55);
+}
+.job {
+  position: relative;
+  margin-bottom: 2.5em;
+}
+.job::before,
+.timeline-earlier > summary::before {
+  content: "";
+  position: absolute;
+  left: calc(-1.75em - 7px);
+  top: 0.35em;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 2px solid #b5e853;
+  background: #151515;
+}
+.job-current::before {
+  background: #b5e853;
+  box-shadow: 0 0 8px rgba(181, 232, 83, 0.6);
+}
+.job-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.2em 1.5em;
+}
+.job-header h3 {
+  margin: 0;
+}
+.job-role {
+  color: #b5e853;
+}
+.job-company {
+  color: #c9c9c9;
+}
+.job-dates {
+  color: #8c8c8c;
+  font-size: 0.85em;
+  white-space: nowrap;
+}
+.job-highlights {
+  margin: 0.7em 0 0;
+  padding-left: 1.2em;
+}
+.job-highlights li {
+  margin-bottom: 0.3em;
+}
+.job-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45em;
+  margin: 0.8em 0 0;
+  padding: 0;
+}
+.job-tags li {
+  list-style: none;
+  padding: 0 0.6em;
+  font-size: 0.8em;
+  line-height: 1.8;
+  color: #9ccc3d;
+  border: 1px solid rgba(181, 232, 83, 0.35);
+  border-radius: 3px;
+  background: rgba(181, 232, 83, 0.05);
+}
+.timeline-earlier > summary {
+  position: relative;
+  list-style: none;
+  cursor: pointer;
+  color: #b5e853;
+  margin-bottom: 2em;
+  user-select: none;
+}
+.timeline-earlier > summary::-webkit-details-marker {
+  display: none;
+}
+.timeline-earlier > summary::before {
+  content: "+";
+  color: #b5e853;
+  font-size: 11px;
+  line-height: 9px;
+  text-align: center;
+}
+.timeline-earlier[open] > summary::before {
+  content: "−";
+}
+.timeline-earlier > summary:hover,
+.timeline-earlier > summary:focus-visible {
+  text-decoration: underline;
+}
+.timeline-earlier .when-open,
+.timeline-earlier[open] .when-closed {
+  display: none;
+}
+.timeline-earlier[open] .when-open {
+  display: inline;
+}
+
+@media (max-width: 600px) {
+  .resume {
+    padding: 0 4% 4% 4%;
+  }
+  .timeline {
+    padding-left: 1.25em;
+  }
+  .job::before,
+  .timeline-earlier > summary::before {
+    left: calc(-1.25em - 7px);
+  }
+}

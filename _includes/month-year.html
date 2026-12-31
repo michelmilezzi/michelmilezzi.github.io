@@ -1,4 +1,4 @@
-{%- assign _months = "January,February,March,April,May,June,July,August,September,October,November,December" | split: "," -%}
+{%- if include.short -%}{%- assign _months = "Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec" | split: "," -%}{%- else -%}{%- assign _months = "January,February,March,April,May,June,July,August,September,October,November,December" | split: "," -%}{%- endif -%}
 {%- assign _parts = include.date | split: "-" -%}
 {%- assign _m = _parts[1] | plus: 0 | minus: 1 -%}
 {{ _months[_m] }} {{ _parts[0] }}

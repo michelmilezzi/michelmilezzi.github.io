@@ -1,0 +1,21 @@
+{%- assign job = include.job -%}
+<article class="job{% if job.end == nil or job.end == "" %} job-current{% endif %}">
+  <div class="job-header">
+    <h3><span class="job-role">{{ job.role }}</span> <span class="job-company">· {{ job.company }}</span></h3>
+    <span class="job-dates">{% include month-year.html date=job.start short=true %} – {% if job.end and job.end != "" %}{% include month-year.html date=job.end short=true %}{% else %}Present{% endif %}</span>
+  </div>
+  {%- if job.highlights.size > 0 %}
+  <ul class="job-highlights">
+    {%- for highlight in job.highlights %}
+    <li>{{ highlight }}</li>
+    {%- endfor %}
+  </ul>
+  {%- endif %}
+  {%- if job.technologies.size > 0 %}
+  <ul class="job-tags" aria-label="Technologies">
+    {%- for tech in job.technologies %}
+    <li>{{ tech }}</li>
+    {%- endfor %}
+  </ul>
+  {%- endif %}
+</article>

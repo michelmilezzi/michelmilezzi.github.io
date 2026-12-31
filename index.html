@@ -101,27 +101,31 @@
     </div>
     <div class="resume">
       <h2>Employment History</h2>
-      <section>
-        <div class="sectionContent">
-          {%- for job in r.experience %}
-          <article>
-            <h3>{{ job.role }} at {{ job.company }}</h3>
-            <p class="subDetails">{% include month-year.html date=job.start %} – {% if job.end and job.end != "" %}{% include month-year.html date=job.end %}{% else %}Present{% endif %}</p>
-            {%- if job.highlights.size > 0 %}
-            <ul>
-              {%- for highlight in job.highlights %}
-              <li>{{ highlight }}</li>
-              {%- endfor %}
-            </ul>
-            {%- endif %}
-            {%- if job.technologies.size > 0 %}
-            <p><b>Technologies:</b> {{ job.technologies | join: ", " }}</p>
-            {%- endif %}
-          </article>
+      {%- assign until = r.earlier_experience_until | plus: 0 -%}
+      {%- assign recent_jobs = "" | split: "" -%}
+      {%- assign earlier_jobs = "" | split: "" -%}
+      {%- for job in r.experience -%}
+        {%- assign end_year = job.end | slice: 0, 4 | plus: 0 -%}
+        {%- if job.end and job.end != "" and end_year <= until -%}
+          {%- assign earlier_jobs = earlier_jobs | push: job -%}
+        {%- else -%}
+          {%- assign recent_jobs = recent_jobs | push: job -%}
+        {%- endif -%}
+      {%- endfor %}
+      <div class="timeline">
+        {%- for job in recent_jobs %}
+        {% include job.html job=job %}
+        {%- endfor %}
+        {%- if earlier_jobs.size > 0 %}
+        {%- assign first_job = earlier_jobs | last %}
+        <details class="timeline-earlier">
+          <summary><span class="when-closed">Show</span><span class="when-open">Hide</span> earlier experience ({{ first_job.start | slice: 0, 4 }} – {{ until }})</summary>
+          {%- for job in earlier_jobs %}
+          {% include job.html job=job %}
           {%- endfor %}
-        </div>
-        <div class="clear"></div>
-      </section>
+        </details>
+        {%- endif %}
+      </div>
     </div>
     <div class="resume">
       <h2>Education</h2>
