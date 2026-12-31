@@ -196,6 +196,7 @@ education:
     description: Computers, technology, and management.
 
 projects:
+  - "Built Mr. Handy (fallout2.michelmilezzi.com), an open-source web app where the community reviews an unofficial Brazilian Portuguese translation of Fallout 2, with Google sign-in, drafts saved in the browser, and versioned translation downloads (TypeScript)."
   - Built a PostgreSQL extension that enables asynchronous triggers (C++).
   - Released a casual mobile game built on the Unity engine (C#).
   - Contributed to open-source projects such as pg_activity and audit-trigger.
