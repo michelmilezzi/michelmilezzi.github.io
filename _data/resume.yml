@@ -59,7 +59,8 @@ experience:
     location: Remote
     start: "2025-04"
     end: ""
-    highlights: []
+    highlights:
+      - Identified and fixed a race condition in the payment system that was silently affecting the company's revenue.
     technologies:
       [Java, AWS, PostgreSQL, Microservices, Spring, Kafka, Kubernetes]
 

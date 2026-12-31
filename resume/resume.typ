@@ -2,7 +2,6 @@
 //
 // Build (from the repository root):
 //   typst compile --root . --ignore-system-fonts --input paper=us-letter resume/resume.typ resume/Michel_Milezzi_Resume.pdf
-//   typst compile --root . --ignore-system-fonts --input paper=a4        resume/resume.typ resume/Michel_Milezzi_Resume_A4.pdf
 //
 // ATS rules followed here: single column, no tables/columns/images for layout,
 // standard section names, contact info in the body (not header/footer),

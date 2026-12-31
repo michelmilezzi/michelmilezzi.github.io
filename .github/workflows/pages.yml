@@ -27,10 +27,9 @@ jobs:
         with:
           typst-version: "0.14.2"
 
-      - name: Build resume PDFs (US Letter and A4)
+      - name: Build resume PDF (US Letter)
         run: |
           typst compile --root . --ignore-system-fonts --input paper=us-letter resume/resume.typ resume/Michel_Milezzi_Resume.pdf
-          typst compile --root . --ignore-system-fonts --input paper=a4        resume/resume.typ resume/Michel_Milezzi_Resume_A4.pdf
 
       - name: Check the PDFs are machine-readable (ATS)
         run: |
