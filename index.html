@@ -1,3 +1,6 @@
+---
+# Rendered by Jekyll; resume content comes from _data/resume.yml
+---
 <!DOCTYPE html>
 <html lang="en-US">
     <head>
@@ -63,116 +66,89 @@
 
         <a href="https://fallout2.michelmilezzi.com/" target="_blank" class="button fallout2"><span><svg class="radiation" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="9"/><path id="rad-blade" d="M7,12.12 L23,39.84 A46,46 0 0,1 -23,39.84 L-7,12.12 A14,14 0 0,0 7,12.12 Z"/><use href="#rad-blade" transform="rotate(120)"/><use href="#rad-blade" transform="rotate(240)"/></svg></span><p>Fallout 2</p></a>
 
+
+        <a href="resume/Michel_Milezzi_Resume.pdf" target="_blank" class="button resume-pdf"><span><i class="fa fa-file-pdf-o" aria-hidden="true"></i></span><p>Resume (PDF)</p></a>
+
+        <a href="resume/Michel_Milezzi_Resume_A4.pdf" target="_blank" class="button resume-pdf"><span><i class="fa fa-file-pdf-o" aria-hidden="true"></i></span><p>Resume (A4)</p></a>
+
       </section>
-      <!-- <section>
-          <a href="resume/" class="resume" target="_blank">GOTO resume;</a>
-      </section> -->
     </div>
 
+    {%- assign r = site.data.resume -%}
+    {%- assign this_year = site.time | date: "%Y" | plus: 0 -%}
+    {%- capture years_html %}<span class="years-of-experience">{{ this_year | minus: r.career_start_year }}</span>{% endcapture -%}
     <div class="resume">
       <h2>About</h2>
-      <p>I'm a software engineer with over <span class="years-of-experience">18</span> years of experience. I have working experience with many programming languages, with a particularly strong foundation in the Java ecosystem.</p> 
-      <p>In addition, I possess a solid grounding in software engineering fundamentals. This enables me to seamlessly transition between roles as required, delivering solutions across a wide variety of technologies.</p> 
-      <p>I define myself professionally as someone who cares about delivering the best solutions possible and remains receptive to embracing new technologies.</p>      
+      {%- for paragraph in r.summary %}
+      <p>{{ paragraph | replace: "%years%", years_html }}</p>
+      {%- endfor %}
       <p>Feel free to drop me a line on <a href="https://www.linkedin.com/in/michelmilezzi" target="_blank">LinkedIn</a> if you want to talk about software development, coding, or anything else.</p>
     </div>
     <div class="resume">
       <h2>Skills</h2>
-      <h3>Tech Stack</h3>
+      {%- for group in r.skills %}
+      <h3>{{ group.group }}</h3>
       <ul>
-        <li>Strong experience in the <b>Java</b> ecosystem</li>
-        <li>Strong experience with relational databases: <b>PostgreSQL</b>, <b>MySQL</b></li>
-        <li>Experience with <b>AI</b>, <b>Agentic Coding</b>, <b>LLMs</b></li>
-        <li>Experience with backend frameworks: <b>Spring</b>, <b>Hibernate</b>, etc.</li>
-        <li>Experience with frontend frameworks and libraries: <b>Angular</b>, <b>React</b>, <b>JQuery</b>, etc.</li>
-        <li>Experience with microservices</li>
-        <li>Experience with <b>Node.js</b></li>        
-        <li>Experience with NoSQL: <b>Redis</b>, <b>MongoDB</b>, <b>ElasticSearch</b>, etc.</li>
-        <li>Experience with <b>Docker</b></li>
-        <li>Experience with messaging protocols: <b>SOAP</b>, <b>Restful</b>, <b>RPC</b>, <b>AMQP</b></li>
-        <li>Good knowledge of algorithms and data structures</li>
-        <li>Good knowledge of network protocols: <b>TCP</b>, <b>UDP</b>, and <b>HTTP</b></li>
-        <li>Working experience with other programming languages: <b>JavaScript/TypeScript</b>, <b>GO</b>, <b>Python</b>, <b>PHP</b>, <b>C#</b></li>
-        <li>Learning: <b>C++</b>, <b>Rust</b></li>
+        {%- for item in group.items %}
+        <li>{{ item | markdownify | remove: "<p>" | remove: "</p>" | strip }}</li>
+        {%- endfor %}
       </ul>
-      <h3>System Design</h3>
-      <ul>
-        <li>TDD</li>
-        <li>BDD</li>
-        <li>DDD</li>
-        <li>Hexagonal architecture</li>
-        <li>CI/CD</li>
-        <li>Clean Code</li>
-        <li>Design Patterns</li>
-      </ul>
+      {%- endfor %}
       <h3>Language</h3>
       <ul>
-        <li>Advanced English</li>
-        <li>Native Portuguese</li>
-      </ul>      
+        {%- for language in r.languages %}
+        <li>{{ language }}</li>
+        {%- endfor %}
+      </ul>
     </div>
     <div class="resume">
       <h2>Employment History</h2>
-      <section>       
+      <section>
         <div class="sectionContent">
+          {%- for job in r.experience %}
           <article>
-            <h3>Backend Developer at Chewy (via Sigma)</h3>
-            <p class="subDetails">April 2024 – Present</p>
-            <p></p>
-          </article>          
-          <article>
-            <h3>Backend Developer at SquareTrade (via Avenue Code)</h3>
-            <p class="subDetails">August 2023 – March 2025</p>
-            <p></p>
+            <h3>{{ job.role }} at {{ job.company }}</h3>
+            <p class="subDetails">{% include month-year.html date=job.start %} – {% if job.end and job.end != "" %}{% include month-year.html date=job.end %}{% else %}Present{% endif %}</p>
+            {%- if job.highlights.size > 0 %}
+            <ul>
+              {%- for highlight in job.highlights %}
+              <li>{{ highlight }}</li>
+              {%- endfor %}
+            </ul>
+            {%- endif %}
+            {%- if job.technologies.size > 0 %}
+            <p><b>Technologies:</b> {{ job.technologies | join: ", " }}</p>
+            {%- endif %}
           </article>
-          <article>
-            <h3>Lead Backend Developer at Farmácias APP</h3>
-            <p class="subDetails">December 2022 – July 2023</p>
-            <p></p>
-          </article>
-          <article>
-            <h3>Lead Backend Developer at Axur</h3>
-            <p class="subDetails">September 2021 – December 2022</p>
-            <p></p>
-          </article>    
-          <article>
-            <h3>Full Stack Developer at Trier Sistemas</h3>
-            <p class="subDetails">October 2011 – August 2021</p>
-            <p></p>
-          </article>    
-          <article>
-            <h3>Full Stack Developer at Solução Simples</h3>
-            <p class="subDetails">July 2010 - October 2011</p>
-            <p></p>
-          </article>    
-          <article>
-            <h3>Intern / Full Stack Developer at Nexxera</h3>
-            <p class="subDetails">January 2008 – June 2010</p>
-            <p></p>
-          </article>                                                      
+          {%- endfor %}
         </div>
         <div class="clear"></div>
-      </section>   
+      </section>
     </div>
     <div class="resume">
-      <h2>Education</h2>		
-      <section>       
+      <h2>Education</h2>
+      <section>
         <div class="sectionContent">
+          {%- for edu in r.education %}
           <article>
-            <h3>PUCPR (Pontifícia Universidade Católica do Paraná)</h3>
-            <p class="subDetails">Database Specialist Degree (2011 to 2013)</p>
-            <p>Data mining experiments, database administration, and other data related stuff.</p>
-          </article>          
-          <article>
-            <h3>UNISUL (Universidade do Sul de Santa Catarina)</h3>
-            <p class="subDetails">Bachelor of Information Technology (2006 to 2010)</p>
-            <p>Computers, technology, and management.</p>
+            <h3>{{ edu.school }}</h3>
+            <p class="subDetails">{{ edu.degree }} ({{ edu.start }} to {{ edu.end }})</p>
+            <p>{{ edu.description }}</p>
           </article>
+          {%- endfor %}
         </div>
         <div class="clear"></div>
-      </section>      
+      </section>
     </div>
-       
+    <div class="resume">
+      <h2>Side Projects</h2>
+      <ul>
+        {%- for project in r.projects %}
+        <li>{{ project }}</li>
+        {%- endfor %}
+      </ul>
+    </div>
+
 
 <script src="./js/experience.js"></script>
 </body></html>

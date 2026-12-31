@@ -340,6 +340,9 @@ p {
 .button.fallout2{
   background: #1d4f91;
 }
+.button.resume-pdf{
+  background: #b30b00;
+}
 .button.fallout2 .radiation{
   width: 26px;
   height: 26px;

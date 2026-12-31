@@ -1,0 +1,199 @@
+# Single source of truth for the resume.
+# Used by:
+#   - index.html (the site, rendered by Jekyll)
+#   - resume/resume.typ (the PDF, rendered by Typst in GitHub Actions)
+#
+# Dates are "YYYY-MM". Leave `end` empty for a current position.
+# In free text, **double asterisks** mark bold (shown on the site only).
+
+name: Michel Luiz Milezzi
+title: Software Engineer
+career_start_year: 2008 # years of experience = current year - this
+
+contact:
+  location: Laguna, Santa Catarina, Brazil
+  email: michelmilezzi@gmail.com
+  website: www.michelmilezzi.com
+  linkedin: linkedin.com/in/michelmilezzi
+  github: github.com/michelmilezzi
+
+# "%years%" is replaced with the computed years of experience.
+summary:
+  - "I'm a software engineer with over %years% years of experience. I have working experience with many programming languages, with a particularly strong foundation in the Java ecosystem."
+  - "In addition, I possess a solid grounding in software engineering fundamentals. This enables me to seamlessly transition between roles as required, delivering solutions across a wide variety of technologies."
+  - "I define myself professionally as someone who cares about delivering the best solutions possible and remains receptive to embracing new technologies."
+
+skills:
+  - group: Tech Stack
+    items:
+      - "Strong experience in the **Java** ecosystem"
+      - "Strong experience with relational databases: **PostgreSQL**, **MySQL**"
+      - "Experience with **AI**, **Agentic Coding**, **LLMs**"
+      - "Experience with backend frameworks: **Spring**, **Hibernate**, etc."
+      - "Experience with frontend frameworks and libraries: **Angular**, **React**, **JQuery**, etc."
+      - "Experience with microservices"
+      - "Experience with **Node.js**"
+      - "Experience with NoSQL: **Redis**, **MongoDB**, **ElasticSearch**, etc."
+      - "Experience with **Docker**"
+      - "Experience with messaging protocols: **SOAP**, **Restful**, **RPC**, **AMQP**"
+      - "Good knowledge of algorithms and data structures"
+      - "Good knowledge of network protocols: **TCP**, **UDP**, and **HTTP**"
+      - "Working experience with other programming languages: **JavaScript/TypeScript**, **GO**, **Python**, **PHP**, **C#**"
+  - group: System Design
+    items:
+      - TDD
+      - BDD
+      - DDD
+      - Hexagonal architecture
+      - CI/CD
+      - Clean Code
+      - Design Patterns
+
+languages:
+  - Advanced English
+  - Native Portuguese
+
+experience:
+  - role: Backend Developer
+    company: Chewy (via Sigma)
+    location: Remote
+    start: "2025-04"
+    end: ""
+    highlights: []
+    technologies:
+      [Java, AWS, PostgreSQL, Microservices, Spring, Kafka, Kubernetes]
+
+  - role: Backend Developer
+    company: SquareTrade (via Avenue Code)
+    location: USA – Remote
+    start: "2023-08"
+    end: "2025-03"
+    highlights:
+      - Helped migrate a monolith to a microservices architecture.
+      - Contributed to the development and implementation of the RAG process for an LLM tool.
+      - Worked on a project designed to save the company millions of dollars in tax expenses.
+    technologies:
+      [
+        Java,
+        Redis,
+        PostgreSQL,
+        Microservices,
+        TDD,
+        Spring,
+        Kafka,
+        Kubernetes,
+        LangChain,
+        Python,
+        LLM,
+        GenAI,
+      ]
+
+  - role: Lead Backend Developer
+    company: Farmácias APP
+    location: Brazil – Remote
+    start: "2022-12"
+    end: "2023-07"
+    highlights:
+      - Helped deliver a large integration project that had been delayed for several months.
+      - Built serverless functions in TypeScript, reducing the time to market of the delayed product.
+      - Built a data pipeline from several services to an ElasticSearch instance, helping teams measure data quality.
+    technologies:
+      [
+        JavaScript/TypeScript,
+        MySQL,
+        MongoDB,
+        DynamoDB,
+        Elastic Stack,
+        Node.js,
+        Serverless,
+        GraphQL,
+        "AWS (SQS, SNS, Lambda)",
+      ]
+
+  - role: Lead Backend Developer
+    company: Axur
+    location: Brazil – Remote
+    start: "2021-09"
+    end: "2022-12"
+    highlights:
+      - "Led a team responsible for content retrieval from many internet layers: surface web, deep web, and so on."
+      - Built several crawlers and scrapers using tools like Selenium and Playwright.
+      - Improved a proxy hub service (which connects internal services to the outside network through external proxy providers) by adopting proxy-chaining, resulting in fewer false-positive detections by WAFs and a reduction of about 8% in proxy costs.
+      - Built a proxy cost tracker, which allowed a fine-grained analysis of each HTTP request's consumption.
+    technologies:
+      [
+        Java,
+        AWS,
+        MySQL,
+        Elastic Stack,
+        Microservices,
+        DDD,
+        TDD,
+        Spring,
+        RabbitMQ,
+        "Network protocols (HTTP, TCP, UDP)",
+      ]
+
+  - role: Full Stack Developer
+    company: Trier Sistemas
+    location: Brazil – On-site / Remote
+    start: "2011-10"
+    end: "2021-08"
+    highlights:
+      - Helped migrate a monolith to a microservices architecture.
+      - Created a toolset for distributed, on-premise PostgreSQL databases, including a tuning advisor and a database migration tool similar to Flyway or Liquibase.
+      - Built a data mining tool that uses the FP-Growth algorithm to find frequent patterns in sales databases.
+      - Taught software engineering classes to junior developers and interns.
+    technologies:
+      [
+        Java,
+        Spring,
+        PostgreSQL,
+        Redshift,
+        Elastic Stack,
+        AWS,
+        Serverless,
+        Golang,
+        Node.js,
+        JavaScript,
+        Angular,
+        React.js,
+        JSP,
+        JSF,
+        Microservices,
+      ]
+
+  - role: Full Stack Developer
+    company: Solução Simples
+    location: Brazil – On-site
+    start: "2010-07"
+    end: "2011-10"
+    highlights:
+      - Worked on projects from different fields, such as e-commerce and a project management system.
+    technologies: [Java, PHP, PostgreSQL, MySQL, C#, JavaScript, jQuery]
+
+  - role: Intern / Full Stack Developer
+    company: Nexxera
+    location: Brazil – On-site
+    start: "2008-01"
+    end: "2010-06"
+    highlights:
+      - Contributed to the company's Electronic Data Interchange (EDI) system.
+    technologies: [Java, JSP, JSF, PHP, Oracle, JavaScript, jQuery]
+
+education:
+  - school: PUCPR (Pontifícia Universidade Católica do Paraná)
+    degree: Database Specialist Degree
+    start: "2011"
+    end: "2013"
+    description: Data mining experiments, database administration, and other data related stuff.
+  - school: UNISUL (Universidade do Sul de Santa Catarina)
+    degree: Bachelor of Information Technology
+    start: "2006"
+    end: "2010"
+    description: Computers, technology, and management.
+
+projects:
+  - Built a PostgreSQL extension that enables asynchronous triggers (C++).
+  - Released a casual mobile game built on the Unity engine (C#).
+  - Contributed to open-source projects such as pg_activity and audit-trigger.

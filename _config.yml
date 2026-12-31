@@ -1,0 +1,6 @@
+# GitHub Pages / Jekyll configuration.
+# The resume content lives in _data/resume.yml; the PDFs are built by
+# .github/workflows/pages.yml with Typst before Jekyll runs.
+exclude:
+  - resume/resume.typ
+  - README.md

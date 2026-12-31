@@ -1,0 +1,64 @@
+name: Build site and resume PDFs
+
+on:
+  push:
+    branches: [master]
+  # Rebuild every January 1st so "years of experience" stays current.
+  schedule:
+    - cron: "0 6 1 1 *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: typst-community/setup-typst@v4
+        with:
+          typst-version: "0.14.2"
+
+      - name: Build resume PDFs (US Letter and A4)
+        run: |
+          typst compile --root . --ignore-system-fonts --input paper=us-letter resume/resume.typ resume/Michel_Milezzi_Resume.pdf
+          typst compile --root . --ignore-system-fonts --input paper=a4        resume/resume.typ resume/Michel_Milezzi_Resume_A4.pdf
+
+      - name: Check the PDFs are machine-readable (ATS)
+        run: |
+          sudo apt-get install -y -qq poppler-utils > /dev/null
+          for f in resume/Michel_Milezzi_Resume*.pdf; do
+            text="$(pdftotext "$f" -)"
+            for word in "Michel Luiz Milezzi" "EXPERIENCE" "EDUCATION" "SKILLS"; do
+              grep -q "$word" <<< "$text" || { echo "::error::$f: '$word' not found in extracted text"; exit 1; }
+            done
+            echo "$f: $(pdfinfo "$f" | grep Pages)"
+          done
+
+      - uses: actions/configure-pages@v5
+
+      - name: Build site with Jekyll
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+
+      - uses: actions/upload-pages-artifact@v3
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
